@@ -3,13 +3,14 @@ import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import { ArrowRight, Download, Mail, Cpu, Bot, Zap } from "lucide-react";
 import { HeroScene } from "@/components/HeroScene";
+import { ProfileOrb } from "@/components/ProfileOrb";
 import { PageWrapper } from "@/components/PageWrapper";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nexus.AI — Robotics, AI & Embedded Systems Engineer" },
-      { name: "description", content: "Cinematic portfolio of a robotics, AI, and embedded systems engineer. Explore projects, articles, and the future being built today." },
+      { title: "Hare Shri Raam — Robotics, AI & Embedded Systems Engineer" },
+      { name: "description", content: "Hare Shri Raam — Robotics Engineer, ROS2 Developer, AI & Embedded Systems Enthusiast. Building intelligent robotic systems." },
     ],
   }),
   component: Home,
@@ -36,38 +37,53 @@ function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-[var(--neon-cyan)]"
+            className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-mono uppercase tracking-widest"
+            style={{ color: "var(--neon-green)" }}
           >
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--neon-cyan)]" />
-            System online · Booting portfolio
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: "var(--neon-green)" }} />
+            System online · Booting Hare Shri Raam OS
           </motion.div>
 
-          <h1 className="font-display text-5xl font-black leading-[1.05] tracking-tight md:text-7xl lg:text-8xl">
-            <span className="block">ARYAN</span>
-            <span className="block text-gradient">SHARMA</span>
-          </h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="font-display text-5xl font-black leading-[1.05] tracking-tight md:text-7xl lg:text-8xl"
+          >
+            <span className="block">HARE SHRI</span>
+            <span className="block text-gradient">RAAM</span>
+          </motion.h1>
 
-          <div className="mt-6 font-mono text-base text-muted-foreground md:text-lg">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.7 }}
+            className="mt-6 font-mono text-base text-muted-foreground md:text-lg"
+          >
             <TypeAnimation
               sequence={[
-                "Robotics Engineer", 2000,
-                "AI Developer", 2000,
-                "Embedded Systems Enthusiast", 2000,
-                "ROS Architect", 2000,
+                "Robotics Engineer", 1800,
+                "ROS2 Developer", 1800,
+                "AI & Embedded Systems Enthusiast", 2000,
               ]}
               wrapper="span"
               speed={50}
               repeat={Infinity}
-              className="text-[var(--neon-cyan)]"
+              style={{ color: "var(--neon-green)" }}
             />
-            <span className="ml-1 inline-block h-5 w-0.5 animate-pulse bg-[var(--neon-cyan)] align-middle" />
-          </div>
+            <span className="ml-1 inline-block h-5 w-0.5 animate-pulse align-middle" style={{ background: "var(--neon-green)" }} />
+          </motion.div>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            Building autonomous systems, intelligent hardware, and the bridge
-            between silicon and cognition. From swarm robotics to edge AI —
-            engineering the next era of machines that think.
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9 }}
+            className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg"
+          >
+            <span className="font-display text-foreground">Building Intelligent Robotic Systems.</span>{" "}
+            From ROS2 pipelines and edge AI to embedded controllers — engineering
+            machines that perceive, decide, and act in the real world.
+          </motion.p>
 
           <motion.div
             initial="hidden"
