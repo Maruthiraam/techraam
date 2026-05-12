@@ -133,9 +133,14 @@ function Home() {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.4 }}
-          className="relative h-[400px] w-full flex-1 md:h-[600px]"
+          className="relative flex h-[420px] w-full flex-1 items-center justify-center md:h-[640px] order-first lg:order-last mb-8 lg:mb-0"
         >
-          <HeroScene />
+          <div className="absolute inset-0 opacity-50">
+            <HeroScene />
+          </div>
+          <div className="relative z-10">
+            <ProfileOrb />
+          </div>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
         </motion.div>
       </section>
