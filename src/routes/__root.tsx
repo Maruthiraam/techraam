@@ -14,6 +14,7 @@ import { Footer } from "@/components/Footer";
 import { GradientBlobs } from "@/components/GradientBlobs";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { CustomCursor } from "@/components/CustomCursor";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -62,16 +63,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nexus.AI — Robotics, AI & Embedded Systems Engineer" },
-      { name: "description", content: "Portfolio of a Robotics, AI and Embedded Systems engineer building autonomous systems, ROS pipelines, and intelligent hardware." },
-      { name: "author", content: "Nexus.AI" },
-      { property: "og:title", content: "Nexus.AI — Robotics, AI & Embedded Systems Engineer" },
-      { property: "og:description", content: "Cinematic portfolio: robotics, AI/ML, embedded systems, and futuristic engineering projects." },
+      { title: "Hare Shri Raam — Robotics, AI & Embedded Systems Engineer" },
+      { name: "description", content: "Portfolio of Hare Shri Raam — Robotics Engineer, ROS2 Developer, and AI & Embedded Systems Enthusiast building intelligent robotic systems." },
+      { name: "author", content: "Hare Shri Raam" },
+      { property: "og:title", content: "Hare Shri Raam — Robotics, AI & Embedded Systems Engineer" },
+      { property: "og:description", content: "Cinematic portfolio: robotics, ROS2, AI/ML, embedded systems, and futuristic engineering projects." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/jpeg", href: "/favicon.jpeg" },
+      { rel: "apple-touch-icon", href: "/favicon.jpeg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" },
@@ -102,6 +105,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <LoadingScreen />
       <GradientBlobs />
       <ParticleBackground />
       <CustomCursor />
