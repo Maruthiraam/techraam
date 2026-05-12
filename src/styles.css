@@ -33,6 +33,7 @@
   --color-neon-blue: var(--neon-blue);
   --color-neon-purple: var(--neon-purple);
   --color-neon-pink: var(--neon-pink);
+  --color-neon-green: var(--neon-green);
   --font-display: "Orbitron", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --animate-float: float 6s ease-in-out infinite;
@@ -75,6 +76,7 @@
   --neon-blue: oklch(0.7 0.22 250);
   --neon-purple: oklch(0.65 0.25 300);
   --neon-pink: oklch(0.75 0.25 340);
+  --neon-green: oklch(0.78 0.24 145);
 
   --gradient-hero: radial-gradient(ellipse at top, oklch(0.3 0.15 280 / 0.5), transparent 60%),
                    radial-gradient(ellipse at bottom right, oklch(0.4 0.2 220 / 0.4), transparent 60%);
