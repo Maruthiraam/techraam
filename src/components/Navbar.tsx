@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { to: "/", label: "Home" },
@@ -75,13 +76,16 @@ export function Navbar() {
         ))}
       </div>
 
-      <button
-        onClick={() => setOpen(!open)}
-        className="glass rounded-full p-2 md:hidden"
-        aria-label="Menu"
-      >
-        {open ? <X size={20} /> : <Menu size={20} />}
-      </button>
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
+        <button
+          onClick={() => setOpen(!open)}
+          className="glass rounded-full p-2 md:hidden"
+          aria-label="Menu"
+        >
+          {open ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
 
       {open && (
         <motion.div
