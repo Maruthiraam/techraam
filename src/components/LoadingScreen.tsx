@@ -3,10 +3,12 @@ import { useEffect, useState } from "react";
 import logo from "@/assets/logo.jpeg";
 
 export function LoadingScreen() {
+  const [mounted, setMounted] = useState(false);
   const [show, setShow] = useState(true);
   const [pct, setPct] = useState(0);
 
   useEffect(() => {
+    setMounted(true);
     let v = 0;
     const id = setInterval(() => {
       v += Math.random() * 12 + 4;
@@ -19,6 +21,8 @@ export function LoadingScreen() {
     }, 90);
     return () => clearInterval(id);
   }, []);
+
+  if (!mounted) return null;
 
   return (
     <AnimatePresence>

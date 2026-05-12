@@ -7,8 +7,8 @@ import { PageWrapper } from "@/components/PageWrapper";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Projects — Nexus.AI" },
-      { name: "description", content: "Selected robotics, AI, and embedded engineering projects: gesture-controlled swarms, facade-cleaning robots, CubeSat energy harvesting, and more." },
+      { title: "Projects — Hare Shri Raam" },
+      { name: "description", content: "Featured robotics projects by Hare Shri Raam: CanSat, Swarm Centralized Robot, and Decentralized Swarm Robots." },
     ],
   }),
   component: Projects,
@@ -26,51 +26,28 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: "Gesture-Controlled Multi-Robot System",
-    desc: "Swarm of mobile robots commanded in real-time via hand gestures and computer vision.",
-    long: "A coordinated multi-robot platform that interprets hand gestures via MediaPipe + custom CNN, then dispatches velocity commands to a swarm running ROS2. Includes formation control, obstacle avoidance, and Wi-Fi mesh networking.",
-    tags: ["ROS2", "OpenCV", "TensorFlow", "ESP32"],
+    title: "Decentralized Swarm Robots",
+    desc: "Multi-agent robotic system where robots operate independently while coordinating collaboratively using decentralized communication.",
+    long: "A fleet of mobile robots that coordinate without a central controller. Each agent runs local perception, decision, and consensus algorithms over a Wi-Fi mesh — emergent formation, exploration, and task allocation behaviors arise from purely peer-to-peer communication.",
+    tags: ["ROS2", "Arduino", "MPU6050", "Mesh"],
+    gradient: "from-emerald-500 via-green-500 to-cyan-500",
+    github: "https://github.com",
+  },
+  {
+    title: "Swarm Centralized Robot",
+    desc: "Master-controlled swarm robotic architecture using centralized command systems for coordinated movement.",
+    long: "A centralized swarm where a master node fuses sensor streams from all agents and dispatches synchronized motion plans. Built around a ground-station planner with low-latency RF telemetry, enabling tight formation control for choreographed missions.",
+    tags: ["ROS2", "Arduino", "NRF24L01", "Embedded"],
     gradient: "from-cyan-500 via-blue-500 to-purple-600",
     github: "https://github.com",
   },
   {
-    title: "Facade Cleaning Robot",
-    desc: "Autonomous wall-climbing robot using vacuum suction and adaptive path planning.",
-    long: "A robot that scales building facades using bernoulli-effect suction cups, navigates with onboard LiDAR + IMU fusion, and performs spray-and-wipe cleaning patterns. Designed for high-rise commercial structures.",
-    tags: ["Mechatronics", "STM32", "SLAM", "CAD"],
-    gradient: "from-purple-500 via-pink-500 to-rose-500",
-    github: "https://github.com",
-  },
-  {
-    title: "CubeSat Energy Harvesting",
-    desc: "Concept for piezoelectric + thermoelectric energy harvesting on a 1U CubeSat.",
-    long: "Research concept exploring hybrid energy harvesting strategies for small satellites. Models thermal cycling on orbit, vibrational input from launch, and converts both into supplementary power for low-power onboard subsystems.",
-    tags: ["Space Tech", "Simulation", "Python", "Research"],
-    gradient: "from-blue-600 via-indigo-500 to-violet-600",
-    demo: "https://example.com",
-  },
-  {
-    title: "Edge AI Voice Assistant",
-    desc: "Always-on offline voice assistant running on ESP32-S3 with custom wake word.",
-    long: "A 100% offline voice assistant. Runs a quantized wake-word detector, MFCC feature extraction, and command classification entirely on the ESP32-S3. Total RAM footprint under 200KB.",
-    tags: ["TinyML", "ESP32", "C++", "DSP"],
-    gradient: "from-emerald-500 via-cyan-500 to-blue-500",
-    github: "https://github.com",
-  },
-  {
-    title: "Autonomous Delivery Bot",
-    desc: "Outdoor differential-drive robot navigating sidewalks via GPS + visual SLAM.",
-    long: "Sidewalk-class delivery robot fusing RTK-GPS, stereo vision, and IMU for outdoor navigation. Custom waypoint planner handles pedestrians via YOLOv8 onboard inference.",
-    tags: ["ROS2", "YOLOv8", "Jetson", "Navigation"],
-    gradient: "from-orange-500 via-red-500 to-purple-600",
-    github: "https://github.com",
-  },
-  {
-    title: "Bio-inspired Quadruped",
-    desc: "12-DOF quadruped robot learning gait via reinforcement learning in simulation.",
-    long: "Sim-to-real RL pipeline training a quadruped in Isaac Gym, then deploying to physical hardware with domain randomization. Achieves stable trot at 0.6 m/s on uneven terrain.",
-    tags: ["RL", "Isaac Gym", "PyTorch", "Mechatronics"],
+    title: "CanSat Project",
+    desc: "Compact satellite-inspired embedded system for telemetry, wireless communication, and sensor integration.",
+    long: "A can-sized satellite payload with onboard ESP32, BMP280 (pressure/altitude), MPU6050 (IMU), and GPS. Streams live telemetry to a ground station via NRF24L01 and logs flight data for post-mission analysis. Designed end-to-end: PCB, firmware, recovery, and ground software.",
+    tags: ["ESP32", "Arduino", "NRF24L01", "Telemetry"],
     gradient: "from-violet-600 via-fuchsia-500 to-pink-500",
+    github: "https://github.com",
   },
 ];
 
@@ -133,11 +110,11 @@ function Projects() {
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
           <div className="font-mono text-xs uppercase tracking-widest text-[var(--neon-cyan)]">// portfolio.dir</div>
           <h1 className="mt-3 font-display text-5xl font-black md:text-7xl">
-            Selected <span className="text-gradient">work</span>
+            Featured <span className="text-gradient">Projects</span>
           </h1>
           <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-            Six builds spanning swarm robotics, autonomous platforms, edge AI,
-            and space hardware concepts. Each one moved a real machine.
+            Three flagship builds spanning swarm robotics and satellite-class
+            embedded systems — each one engineered to move, sense, and communicate.
           </p>
         </motion.div>
 
