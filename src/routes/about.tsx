@@ -46,8 +46,6 @@ const skills = [
     cat: "Robotics & ML",
     items: [
       { n: "ROS / ROS2", v: 90, icon: ico("ros/22314E") },
-      { n: "TensorFlow", v: 82, icon: ico("tensorflow/FF6F00") },
-      { n: "PyTorch", v: 80, icon: ico("pytorch/EE4C2C") },
       { n: "OpenCV", v: 88, icon: ico("opencv/5C3EE8") },
     ],
   },
