@@ -29,11 +29,46 @@ const interests = [
   { icon: GraduationCap, label: "Research" },
 ];
 
+// Logos sourced from simple-icons CDN (colored brand SVGs)
+const ico = (slug: string) => `https://cdn.simpleicons.org/${slug}`;
+
 const skills = [
-  { cat: "Languages", items: [{ n: "C++", v: 92 }, { n: "Python", v: 95 }, { n: "TypeScript", v: 85 }, { n: "Rust", v: 60 }] },
-  { cat: "Robotics & ML", items: [{ n: "ROS / ROS2", v: 90 }, { n: "TensorFlow", v: 82 }, { n: "PyTorch", v: 80 }, { n: "OpenCV", v: 88 }] },
-  { cat: "Embedded", items: [{ n: "Arduino", v: 92 }, { n: "ESP32", v: 90 }, { n: "STM32", v: 75 }, { n: "Raspberry Pi", v: 88 }] },
-  { cat: "Web & Tools", items: [{ n: "React", v: 88 }, { n: "Three.js", v: 78 }, { n: "Docker", v: 80 }, { n: "Git", v: 92 }] },
+  {
+    cat: "Languages",
+    items: [
+      { n: "C++", v: 92, icon: ico("cplusplus/00599C") },
+      { n: "Python", v: 95, icon: ico("python/3776AB") },
+      { n: "TypeScript", v: 85, icon: ico("typescript/3178C6") },
+      { n: "Rust", v: 60, icon: ico("rust/CE422B") },
+    ],
+  },
+  {
+    cat: "Robotics & ML",
+    items: [
+      { n: "ROS / ROS2", v: 90, icon: ico("ros/22314E") },
+      { n: "TensorFlow", v: 82, icon: ico("tensorflow/FF6F00") },
+      { n: "PyTorch", v: 80, icon: ico("pytorch/EE4C2C") },
+      { n: "OpenCV", v: 88, icon: ico("opencv/5C3EE8") },
+    ],
+  },
+  {
+    cat: "Embedded",
+    items: [
+      { n: "Arduino", v: 92, icon: ico("arduino/00878F") },
+      { n: "ESP32", v: 90, icon: ico("espressif/E7352C") },
+      { n: "STM32", v: 75, icon: ico("stmicroelectronics/03234B") },
+      { n: "Raspberry Pi", v: 88, icon: ico("raspberrypi/A22846") },
+    ],
+  },
+  {
+    cat: "Web & Tools",
+    items: [
+      { n: "React", v: 88, icon: ico("react/61DAFB") },
+      { n: "Three.js", v: 78, icon: ico("threedotjs/000000") },
+      { n: "Docker", v: 80, icon: ico("docker/2496ED") },
+      { n: "Git", v: 92, icon: ico("git/F05032") },
+    ],
+  },
 ];
 
 function About() {
@@ -120,8 +155,16 @@ function About() {
                 <div className="mt-4 space-y-4">
                   {group.items.map((s, i) => (
                     <div key={s.n}>
-                      <div className="mb-1.5 flex justify-between text-sm">
-                        <span className="font-mono">{s.n}</span>
+                      <div className="mb-1.5 flex items-center justify-between text-sm">
+                        <span className="flex items-center gap-2 font-mono">
+                          <img
+                            src={s.icon}
+                            alt={`${s.n} logo`}
+                            loading="lazy"
+                            className="h-5 w-5 object-contain drop-shadow-[0_0_6px_var(--neon-cyan)]"
+                          />
+                          {s.n}
+                        </span>
                         <span className="text-muted-foreground">{s.v}%</span>
                       </div>
                       <div className="h-1.5 overflow-hidden rounded-full bg-white/5">
