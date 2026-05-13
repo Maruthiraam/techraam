@@ -155,8 +155,16 @@ function About() {
                 <div className="mt-4 space-y-4">
                   {group.items.map((s, i) => (
                     <div key={s.n}>
-                      <div className="mb-1.5 flex justify-between text-sm">
-                        <span className="font-mono">{s.n}</span>
+                      <div className="mb-1.5 flex items-center justify-between text-sm">
+                        <span className="flex items-center gap-2 font-mono">
+                          <img
+                            src={s.icon}
+                            alt={`${s.n} logo`}
+                            loading="lazy"
+                            className="h-5 w-5 object-contain drop-shadow-[0_0_6px_var(--neon-cyan)]"
+                          />
+                          {s.n}
+                        </span>
                         <span className="text-muted-foreground">{s.v}%</span>
                       </div>
                       <div className="h-1.5 overflow-hidden rounded-full bg-white/5">
