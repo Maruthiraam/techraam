@@ -9,37 +9,95 @@ export function ProfileOrb() {
       transition={{ duration: 1, delay: 0.3 }}
       className="relative mx-auto h-[320px] w-[320px] md:h-[480px] md:w-[480px]"
     >
-      {/* Glow halo behind */}
-      <div className="absolute inset-6 animate-pulse rounded-full bg-[var(--neon-cyan)]/30 blur-3xl" />
-      <div className="absolute inset-10 animate-pulse rounded-full bg-[var(--neon-purple)]/20 blur-3xl" />
+      {/* Animated rotating gradient bloom */}
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+        className="absolute -inset-12 rounded-full opacity-70 blur-3xl"
+        style={{
+          background:
+            "conic-gradient(from 0deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-blue), var(--neon-cyan))",
+        }}
+      />
+      <motion.div
+        animate={{ rotate: -360 }}
+        transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
+        className="absolute -inset-8 rounded-full opacity-50 blur-2xl"
+        style={{
+          background:
+            "conic-gradient(from 180deg, var(--neon-green), var(--neon-blue), var(--neon-purple), var(--neon-green))",
+        }}
+      />
+
+      {/* Pulsing bloom halos */}
+      <motion.div
+        animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0.9, 0.5] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-4 rounded-full bg-[var(--neon-cyan)]/40 blur-3xl"
+      />
+      <motion.div
+        animate={{ scale: [1.1, 1, 1.1], opacity: [0.4, 0.7, 0.4] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-8 rounded-full bg-[var(--neon-purple)]/40 blur-3xl"
+      />
+      <motion.div
+        animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-12 rounded-full bg-[var(--neon-pink)]/30 blur-2xl"
+      />
 
       {/* Dashed orbits */}
       <motion.div
         animate={{ rotate: -360 }}
         transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-        className="absolute inset-2 rounded-full border border-dashed border-[var(--neon-cyan)]/30"
+        className="absolute inset-2 rounded-full border border-dashed border-[var(--neon-cyan)]/40 shadow-[0_0_30px_var(--neon-cyan)]"
       />
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-        className="absolute -inset-4 rounded-full border border-[var(--neon-green)]/20"
+        className="absolute -inset-4 rounded-full border border-[var(--neon-green)]/30"
       >
         <div className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[var(--neon-green)] shadow-[0_0_15px_var(--neon-green)]" />
       </motion.div>
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+        className="absolute -inset-10 rounded-full border border-dashed border-[var(--neon-purple)]/20"
+      >
+        <div className="absolute top-1/2 -right-1 h-2 w-2 -translate-y-1/2 rounded-full bg-[var(--neon-pink)] shadow-[0_0_18px_var(--neon-pink)]" />
+      </motion.div>
 
-      {/* Floating robotic-arm photo */}
+      {/* Floating robotic-arm photo with multilayer neon glow */}
       <motion.div
         animate={{ y: [0, -12, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         whileHover={{ scale: 1.04 }}
         className="relative h-full w-full"
       >
-        <img
+        <motion.img
+          animate={{
+            filter: [
+              "drop-shadow(0 0 25px var(--neon-cyan)) drop-shadow(0 0 50px var(--neon-purple))",
+              "drop-shadow(0 0 40px var(--neon-purple)) drop-shadow(0 0 70px var(--neon-pink))",
+              "drop-shadow(0 0 25px var(--neon-cyan)) drop-shadow(0 0 50px var(--neon-blue))",
+            ],
+          }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           src={profile}
           alt="Hare Shri Raam held by robotic arms"
-          className="h-full w-full object-contain drop-shadow-[0_0_40px_var(--neon-cyan)]"
+          className="relative z-10 h-full w-full object-contain"
         />
       </motion.div>
+
+      {/* Top bloom overlay */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-full mix-blend-screen"
+        style={{
+          background:
+            "radial-gradient(circle at 30% 25%, var(--neon-cyan) 0%, transparent 35%), radial-gradient(circle at 70% 75%, var(--neon-purple) 0%, transparent 40%)",
+          opacity: 0.25,
+        }}
+      />
 
       {/* Corner brackets */}
       {[
@@ -50,7 +108,7 @@ export function ProfileOrb() {
       ].map((c, i) => (
         <div
           key={i}
-          className={`absolute h-6 w-6 border-[var(--neon-green)] ${c}`}
+          className={`absolute h-6 w-6 border-[var(--neon-green)] shadow-[0_0_12px_var(--neon-green)] ${c}`}
         />
       ))}
     </motion.div>
