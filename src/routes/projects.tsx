@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { ExternalLink, Github, X } from "lucide-react";
+import { ExternalLink, Github, X, FileText, Video, Presentation } from "lucide-react";
 import { PageWrapper } from "@/components/PageWrapper";
 
 export const Route = createFileRoute("/projects")({
@@ -22,6 +22,9 @@ interface Project {
   gradient: string;
   github?: string;
   demo?: string;
+  ppt?: string;
+  video?: string;
+  report?: string;
 }
 
 const projects: Project[] = [
@@ -32,6 +35,9 @@ const projects: Project[] = [
     tags: ["ROS2", "Arduino", "MPU6050", "Mesh"],
     gradient: "from-emerald-500 via-green-500 to-cyan-500",
     github: "https://github.com",
+    ppt: "/swarm_robot_complete.pptx",
+    video: "",
+    report: "/swarm_robot_final_report.pdf",
   },
   {
     title: "Swarm Centralized Robot",
@@ -40,6 +46,9 @@ const projects: Project[] = [
     tags: ["ROS2", "Arduino", "NRF24L01", "Embedded"],
     gradient: "from-cyan-500 via-blue-500 to-purple-600",
     github: "https://github.com",
+    ppt: "/Swarm Robots (1).pdf",
+    video: "/Videos/Project 1.mp4",
+    report: "/TEP Report group D.pdf",
   },
   {
     title: "CanSat Project",
@@ -48,6 +57,9 @@ const projects: Project[] = [
     tags: ["ESP32", "Arduino", "NRF24L01", "Telemetry"],
     gradient: "from-violet-600 via-fuchsia-500 to-pink-500",
     github: "https://github.com",
+    ppt: "",
+    video: "",
+    report: "",
   },
 ];
 
@@ -166,7 +178,7 @@ function Projects() {
                 </span>
               ))}
             </div>
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               {active.github && (
                 <a href={active.github} target="_blank" rel="noreferrer" className="glass inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm hover:text-[var(--neon-cyan)]">
                   <Github size={14} /> GitHub
@@ -177,6 +189,64 @@ function Projects() {
                   <ExternalLink size={14} /> Live Demo
                 </a>
               )}
+            </div>
+
+            {/* PROJECT RESOURCES */}
+            <div className="mt-6 border-t border-white/10 pt-6">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-3">Project Resources</div>
+              <div className="grid gap-2 sm:grid-cols-3">
+                {active.ppt ? (
+                  <a href={active.ppt} target="_blank" rel="noreferrer" className="glass group flex items-center gap-3 rounded-xl p-3 transition-all hover:shadow-[0_0_20px_var(--neon-cyan)] hover:text-[var(--neon-cyan)]">
+                    <Presentation size={18} className="text-[var(--neon-cyan)]" />
+                    <div>
+                      <div className="text-xs font-bold">Presentation</div>
+                      <div className="text-[10px] text-muted-foreground">View PPT</div>
+                    </div>
+                  </a>
+                ) : (
+                  <div className="glass flex items-center gap-3 rounded-xl p-3 opacity-40">
+                    <Presentation size={18} />
+                    <div>
+                      <div className="text-xs font-bold">Presentation</div>
+                      <div className="text-[10px] text-muted-foreground">Coming soon</div>
+                    </div>
+                  </div>
+                )}
+                {active.video ? (
+                  <a href={active.video} target="_blank" rel="noreferrer" className="glass group flex items-center gap-3 rounded-xl p-3 transition-all hover:shadow-[0_0_20px_var(--neon-cyan)] hover:text-[var(--neon-cyan)]">
+                    <Video size={18} className="text-[var(--neon-purple)]" />
+                    <div>
+                      <div className="text-xs font-bold">Demo Video</div>
+                      <div className="text-[10px] text-muted-foreground">Watch demo</div>
+                    </div>
+                  </a>
+                ) : (
+                  <div className="glass flex items-center gap-3 rounded-xl p-3 opacity-40">
+                    <Video size={18} />
+                    <div>
+                      <div className="text-xs font-bold">Demo Video</div>
+                      <div className="text-[10px] text-muted-foreground">Coming soon</div>
+                    </div>
+                  </div>
+                )}
+                {active.report ? (
+                  <a href={active.report} target="_blank" rel="noreferrer" className="glass group flex items-center gap-3 rounded-xl p-3 transition-all hover:shadow-[0_0_20px_var(--neon-cyan)] hover:text-[var(--neon-cyan)]">
+                    <FileText size={18} className="text-[var(--neon-blue)]" />
+                    <div>
+                      <div className="text-xs font-bold">Report</div>
+                      <div className="text-[10px] text-muted-foreground">Read report</div>
+                    </div>
+                  </a>
+                ) : (
+                  <div className="glass flex items-center gap-3 rounded-xl p-3 opacity-40">
+                    <FileText size={18} />
+                    <div>
+                      <div className="text-xs font-bold">Report</div>
+                      <div className="text-[10px] text-muted-foreground">Coming soon</div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </motion.div>
         </motion.div>

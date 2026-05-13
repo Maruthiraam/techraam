@@ -30,3 +30,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Media ignores
+public/Videos/Captures/
+public/Videos/Screen Recordings/
+public/Videos/FlashIntegro/
+public/Videos/desktop.ini

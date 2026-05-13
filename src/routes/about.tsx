@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { PageWrapper } from "@/components/PageWrapper";
+import { RoboticArm } from "@/components/RoboticArm";
 import { GraduationCap, Rocket, Brain, Cpu, Radio, Orbit } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
@@ -14,10 +15,8 @@ export const Route = createFileRoute("/about")({
 });
 
 const timeline = [
-  { year: "2024", title: "Swarm Robotics Research", desc: "Multi-agent coordination algorithms with ROS2 + reinforcement learning." },
-  { year: "2023", title: "Embedded AI on ESP32", desc: "Deployed on-device inference for real-time gesture and audio classification." },
-  { year: "2022", title: "B.Tech — Robotics & Automation", desc: "Specialized in control systems, computer vision, and autonomous navigation." },
-  { year: "2021", title: "First Mobile Robot", desc: "Built differential-drive platform with SLAM and obstacle avoidance." },
+  { year: "2025–2026", title: "CanSat & Decentralised Swarm Robots", desc: "Building a CanSat satellite payload and decentralised multi-robot coordination systems." },
+  { year: "2025", title: "Centralised Swarm Robotics", desc: "Developed centralised swarm coordination algorithms for multi-agent robotic systems." },
 ];
 
 const interests = [
@@ -36,35 +35,35 @@ const skills = [
   {
     cat: "Languages",
     items: [
-      { n: "C++", v: 92, icon: ico("cplusplus/00599C") },
-      { n: "Python", v: 95, icon: ico("python/3776AB") },
-      { n: "TypeScript", v: 85, icon: ico("typescript/3178C6") },
-      { n: "Rust", v: 60, icon: ico("rust/CE422B") },
+      { n: "C", v: 50, icon: ico("c/A8B9CC") },
+      { n: "C++", v: 50, icon: ico("cplusplus/00599C") },
+      { n: "Java", v: 45, icon: ico("openjdk/437291") },
+      { n: "Python", v: 55, icon: ico("python/3776AB") },
+      { n: "JavaScript", v: 45, icon: ico("javascript/F7DF1E") },
     ],
   },
   {
     cat: "Robotics & ML",
     items: [
-      { n: "ROS / ROS2", v: 90, icon: ico("ros/22314E") },
-      { n: "OpenCV", v: 88, icon: ico("opencv/5C3EE8") },
+      { n: "ROS / ROS2", v: 30, icon: ico("ros/22314E") },
+      { n: "OpenCV", v: 30, icon: ico("opencv/5C3EE8") },
     ],
   },
   {
     cat: "Embedded",
     items: [
-      { n: "Arduino", v: 92, icon: ico("arduino/00878F") },
-      { n: "ESP32", v: 90, icon: ico("espressif/E7352C") },
-      { n: "STM32", v: 75, icon: ico("stmicroelectronics/03234B") },
-      { n: "Raspberry Pi", v: 88, icon: ico("raspberrypi/A22846") },
+      { n: "Arduino", v: 40, icon: ico("arduino/00878F") },
+      { n: "ESP32", v: 40, icon: ico("espressif/E7352C") },
     ],
   },
   {
     cat: "Web & Tools",
     items: [
-      { n: "React", v: 88, icon: ico("react/61DAFB") },
-      { n: "Three.js", v: 78, icon: ico("threedotjs/000000") },
-      { n: "Docker", v: 80, icon: ico("docker/2496ED") },
-      { n: "Git", v: 92, icon: ico("git/F05032") },
+      { n: "HTML", v: 40, icon: ico("html5/E34F26") },
+      { n: "CSS", v: 40, icon: ico("css3/1572B6") },
+      { n: "Tailwind CSS", v: 40, icon: ico("tailwindcss/06B6D4") },
+      { n: "React", v: 40, icon: ico("react/61DAFB") },
+      { n: "Git", v: 40, icon: ico("git/F05032") },
     ],
   },
 ];
@@ -76,12 +75,18 @@ function About() {
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <div className="font-mono text-xs uppercase tracking-widest text-[var(--neon-cyan)]">// who_am_i.exe</div>
           <h1 className="mt-3 font-display text-5xl font-black md:text-7xl">
-            About <span className="text-gradient">the engineer</span>
+            About <span className="text-gradient">the enthusiast</span>
           </h1>
           <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-            I treat hardware like poetry and software like architecture. Every
-            sensor reading, every line of inference code is a step toward
-            machines that perceive, decide, and act with intent.
+            Hi, I'm Hare Shri Raam N, a sophomore pursuing B.Tech in Computer
+            Science Engineering. My ambition is to become a Robotics Engineer.
+          </p>
+          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+            I am passionate about coding and building projects in the field of
+            robotics, and I enjoy connecting with like-minded individuals to
+            exchange ideas. I believe such interactions help enhance my
+            creativity, expand my knowledge, and guide me toward continuous
+            self-improvement.
           </p>
         </motion.div>
 
@@ -107,7 +112,10 @@ function About() {
 
         {/* TIMELINE */}
         <div className="mt-24">
-          <h2 className="font-display text-3xl font-bold md:text-4xl">Trajectory</h2>
+          <div className="flex items-center gap-3">
+            <RoboticArm side="left" />
+            <h2 className="font-display text-3xl font-bold md:text-4xl">Trajectory</h2>
+          </div>
           <div className="relative mt-10">
             <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-[var(--neon-cyan)] via-[var(--neon-purple)] to-transparent md:left-1/2" />
             {timeline.map((t, i) => (
@@ -133,10 +141,51 @@ function About() {
           </div>
         </div>
 
+        {/* EDUCATION */}
+        <div className="mt-24">
+          <div className="font-mono text-xs uppercase tracking-widest text-[var(--neon-cyan)]">// education</div>
+          <div className="mt-3 flex items-center gap-3">
+            <RoboticArm side="left" />
+            <h2 className="font-display text-3xl font-bold md:text-4xl">Education</h2>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {[
+              { year: "2024 – 2028", title: "B.Tech — Computer Science", school: "GITAM", score: "CGPA: 8.0", desc: "Specializing in data structures, algorithms, robotics, and embedded systems." },
+              { year: "Completed", title: "12th Standard", school: "Narayana", score: "75%", desc: "Higher secondary education with focus on Mathematics, Physics, and Computer Science." },
+              { year: "Completed", title: "10th Standard", school: "Maruthi Vidyalaya · ICSE", score: "89.5%", desc: "Secondary education with distinction." },
+            ].map((edu, i) => (
+              <motion.div
+                key={edu.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="glass holo-border rounded-2xl p-6"
+              >
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--neon-blue)]/30 to-[var(--neon-purple)]/30 text-[var(--neon-cyan)]">
+                    <GraduationCap size={24} />
+                  </div>
+                  <div className="inline-block rounded-full bg-gradient-to-r from-[var(--neon-cyan)]/20 to-[var(--neon-purple)]/20 px-3 py-1 text-xs font-mono font-bold text-[var(--neon-cyan)]">
+                    {edu.score}
+                  </div>
+                </div>
+                <div className="font-mono text-xs text-[var(--neon-cyan)]">{edu.year}</div>
+                <div className="mt-1 font-display text-lg font-bold">{edu.title}</div>
+                {edu.school && <div className="mt-0.5 text-xs font-mono text-muted-foreground">{edu.school}</div>}
+                <p className="mt-2 text-sm text-muted-foreground">{edu.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
         {/* SKILLS */}
         <div className="mt-24">
           <div className="font-mono text-xs uppercase tracking-widest text-[var(--neon-cyan)]">// skill_matrix</div>
-          <h2 className="mt-3 font-display text-3xl font-bold md:text-4xl">Technical arsenal</h2>
+          <div className="mt-3 flex items-center gap-3">
+            <RoboticArm side="left" />
+            <h2 className="font-display text-3xl font-bold md:text-4xl">Technical arsenal</h2>
+          </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {skills.map((group, gi) => (
               <motion.div
@@ -184,12 +233,23 @@ function About() {
 
         {/* CODING PROFILES */}
         <div className="mt-24">
-          <h2 className="font-display text-3xl font-bold md:text-4xl">Coding profiles</h2>
+          <div className="flex items-center gap-3">
+            <RoboticArm side="left" />
+            <h2 className="font-display text-3xl font-bold md:text-4xl">Coding profiles</h2>
+          </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {["GitHub", "LeetCode", "HackerRank", "CodeChef", "GeeksforGeeks"].map((p, i) => (
+            {[
+              { name: "GitHub", handle: "@Maruthiraam", href: "https://github.com/Maruthiraam", rating: "12 contributions · 6 repos", logo: "https://cdn.simpleicons.org/github/white" },
+              { name: "LeetCode", handle: "@hareshriraam", href: "https://leetcode.com/u/hareshriraam/", rating: "Rating: 1342", logo: "https://cdn.simpleicons.org/leetcode/FFA116" },
+              { name: "Codeforces", handle: "@Hare_raam", href: "https://codeforces.com/profile/Hare_raam", rating: "Newbie · 650", logo: "https://cdn.simpleicons.org/codeforces/1F8ACB" },
+              { name: "CodeChef", handle: "@maruthi_raam", href: "https://www.codechef.com/users/maruthi_raam", rating: "1★ · 829", logo: "https://cdn.simpleicons.org/codechef/5B4638" },
+              { name: "GeeksforGeeks", handle: "@hareshriraam", href: "https://www.geeksforgeeks.org/user/hareshriraam/", rating: "GFG Profile", logo: "https://cdn.simpleicons.org/geeksforgeeks/2F8D46" },
+            ].map((p, i) => (
               <motion.a
-                key={p}
-                href="#"
+                key={p.name}
+                href={p.href}
+                target="_blank"
+                rel="noreferrer"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -197,9 +257,16 @@ function About() {
                 whileHover={{ y: -6, scale: 1.03 }}
                 className="glass group block rounded-2xl p-5 text-center transition-all hover:shadow-[0_0_30px_var(--neon-purple)]"
               >
-                <div className="mx-auto mb-3 h-10 w-10 rounded-lg bg-gradient-to-br from-[var(--neon-blue)] to-[var(--neon-purple)] opacity-80 transition-all group-hover:opacity-100" />
-                <div className="font-display text-sm font-bold">{p}</div>
-                <div className="mt-1 text-[10px] font-mono text-muted-foreground">@aryan_codes</div>
+                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition-all group-hover:bg-white/20">
+                  <img src={p.logo} alt={p.name} loading="lazy" className="h-6 w-6 object-contain drop-shadow-[0_0_8px_var(--neon-cyan)]" />
+                </div>
+                <div className="font-display text-sm font-bold">{p.name}</div>
+                <div className="mt-1 text-[10px] font-mono text-muted-foreground">{p.handle}</div>
+                {p.rating && (
+                  <div className="mt-1.5 inline-block rounded-full bg-gradient-to-r from-[var(--neon-cyan)]/20 to-[var(--neon-purple)]/20 px-2.5 py-0.5 text-[10px] font-mono font-bold text-[var(--neon-cyan)]">
+                    {p.rating}
+                  </div>
+                )}
               </motion.a>
             ))}
           </div>

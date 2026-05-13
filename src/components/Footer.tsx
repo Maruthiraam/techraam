@@ -1,17 +1,15 @@
-import { Github, Linkedin, Twitter, Youtube, Instagram, Code2, Trophy, Binary } from "lucide-react";
+import { Github, Linkedin, Instagram, Code2, Trophy, Binary } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo.jpeg";
 
 const socials = [
-  { icon: Github, href: "https://github.com", label: "GitHub" },
-  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: Twitter, href: "https://x.com", label: "X" },
-  { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-  { icon: Youtube, href: "https://youtube.com", label: "YouTube" },
-  { icon: Code2, href: "https://leetcode.com", label: "LeetCode" },
-  { icon: Trophy, href: "https://codeforces.com", label: "Codeforces" },
-  { icon: Binary, href: "https://codechef.com", label: "CodeChef" },
+  { icon: Github, href: "https://github.com/Maruthiraam", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/hare-shri-raam-n", label: "LinkedIn" },
+  { icon: Instagram, href: "https://www.instagram.com/monki_rip", label: "Instagram" },
+  { icon: Code2, href: "https://leetcode.com/u/hareshriraam/", label: "LeetCode" },
+  { icon: Trophy, href: "https://codeforces.com/profile/Hare_raam", label: "Codeforces" },
+  { icon: Binary, href: "https://www.codechef.com/users/maruthi_raam", label: "CodeChef" },
 ];
 
 export function Footer() {
@@ -36,7 +34,6 @@ export function Footer() {
         <div className="flex gap-4 text-sm text-muted-foreground">
           <Link to="/about" className="hover:text-foreground">Skills</Link>
           <Link to="/projects" className="hover:text-foreground">Projects</Link>
-          <Link to="/articles" className="hover:text-foreground">Articles</Link>
           <Link to="/contact" className="hover:text-foreground">Contact</Link>
         </div>
 

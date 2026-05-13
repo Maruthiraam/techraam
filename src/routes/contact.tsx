@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Send, Mail, MapPin, Github, Linkedin, Twitter } from "lucide-react";
+import { Send, Mail, MapPin, Github, Linkedin, Instagram } from "lucide-react";
 import { PageWrapper } from "@/components/PageWrapper";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Nexus.AI" },
+      { title: "Contact — Hare Shri Raam" },
       { name: "description", content: "Get in touch to collaborate on robotics, AI, and embedded systems projects." },
     ],
   }),
@@ -138,7 +138,7 @@ function Contact() {
                 <Mail className="text-[var(--neon-cyan)]" size={20} />
                 <div>
                   <div className="text-xs font-mono uppercase text-muted-foreground">Email</div>
-                  <div className="font-medium">hello@nexus.ai</div>
+                  <div className="font-medium">hnarayan@student.gitam.edu</div>
                 </div>
               </div>
             </div>
@@ -155,9 +155,9 @@ function Contact() {
               <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Find me</div>
               <div className="mt-4 flex gap-3">
                 {[
-                  { i: Github, h: "https://github.com" },
-                  { i: Linkedin, h: "https://linkedin.com" },
-                  { i: Twitter, h: "https://x.com" },
+                  { i: Github, h: "https://github.com/Maruthiraam" },
+                  { i: Linkedin, h: "https://www.linkedin.com/in/hare-shri-raam-n" },
+                  { i: Instagram, h: "https://www.instagram.com/monki_rip" },
                 ].map((s, i) => (
                   <motion.a
                     key={i}

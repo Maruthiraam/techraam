@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { ArrowRight, Download, Mail, Cpu, Bot, Zap } from "lucide-react";
+import { ArrowRight, Download, Mail, Cpu, Bot } from "lucide-react";
 import { HeroScene } from "@/components/HeroScene";
 import { ProfileOrb } from "@/components/ProfileOrb";
 import { PageWrapper } from "@/components/PageWrapper";
@@ -9,17 +9,16 @@ import { PageWrapper } from "@/components/PageWrapper";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Hare Shri Raam — Robotics, AI & Embedded Systems Engineer" },
-      { name: "description", content: "Hare Shri Raam — Robotics Engineer, ROS2 Developer, AI & Embedded Systems Enthusiast. Building intelligent robotic systems." },
+      { title: "Hare Shri Raam — Robotics, AI & Embedded Systems Enthusiast" },
+      { name: "description", content: "Hare Shri Raam — Robotics Enthusiast, ROS2 Enthusiast, AI & Embedded Systems Enthusiast. Building intelligent robotic systems." },
     ],
   }),
   component: Home,
 });
 
 const stats = [
-  { icon: Bot, label: "Robotics Builds", value: "12+" },
-  { icon: Cpu, label: "Embedded Systems", value: "20+" },
-  { icon: Zap, label: "AI Models Trained", value: "30+" },
+  { icon: Bot, label: "Robotics Builds", value: "2+" },
+  { icon: Cpu, label: "Embedded Systems", value: "2+" },
 ];
 
 function Home() {
@@ -62,8 +61,8 @@ function Home() {
           >
             <TypeAnimation
               sequence={[
-                "Robotics Engineer", 1800,
-                "ROS2 Developer", 1800,
+                "Robotics Enthusiast", 1800,
+                "ROS2 Enthusiast", 1800,
                 "AI & Embedded Systems Enthusiast", 2000,
               ]}
               wrapper="span"
@@ -145,23 +144,44 @@ function Home() {
         </motion.div>
       </section>
 
-      {/* MARQUEE */}
-      <section className="relative mt-12 overflow-hidden border-y border-[var(--neon-blue)]/20 py-6">
-        <motion.div
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          className="flex shrink-0 gap-12 whitespace-nowrap font-mono text-2xl text-muted-foreground/60"
-        >
-          {[..."ROS · TENSORFLOW · PYTORCH · ARDUINO · ESP32 · OPENCV · CUDA · LINUX · GAZEBO · SLAM · MQTT · KUBERNETES · ".repeat(3)]
-            .join("")
-            .split(" · ")
-            .map((w, i) => (
-              <span key={i} className="flex items-center gap-12">
-                <span>{w}</span>
-                <span className="text-[var(--neon-cyan)]">◆</span>
-              </span>
+      {/* TECH STACK */}
+      <section className="relative mt-12 border-y border-[var(--neon-blue)]/20 py-10">
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="flex flex-wrap justify-center gap-5">
+            {[
+              { name: "ROS", icon: "https://cdn.simpleicons.org/ros/22314E" },
+              { name: "Arduino", icon: "https://cdn.simpleicons.org/arduino/00878F" },
+              { name: "ESP32", icon: "https://cdn.simpleicons.org/espressif/E7352C" },
+              { name: "OpenCV", icon: "https://cdn.simpleicons.org/opencv/5C3EE8" },
+              { name: "Linux", icon: "https://cdn.simpleicons.org/linux/FCC624" },
+              { name: "Python", icon: "https://cdn.simpleicons.org/python/3776AB" },
+              { name: "C++", icon: "https://cdn.simpleicons.org/cplusplus/00599C" },
+              { name: "React", icon: "https://cdn.simpleicons.org/react/61DAFB" },
+              { name: "Git", icon: "https://cdn.simpleicons.org/git/F05032" },
+              { name: "MQTT", icon: "https://cdn.simpleicons.org/mqtt/660066" },
+            ].map((t, i) => (
+              <motion.div
+                key={t.name}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                whileHover={{ y: -4, scale: 1.08 }}
+                className="glass group flex flex-col items-center justify-center rounded-xl p-4 w-[80px] h-[80px] transition-all hover:shadow-[0_0_20px_var(--neon-cyan)]"
+              >
+                <img
+                  src={t.icon}
+                  alt={t.name}
+                  loading="lazy"
+                  className="h-7 w-7 object-contain drop-shadow-[0_0_6px_var(--neon-cyan)] transition-transform group-hover:scale-110"
+                />
+                <span className="mt-1.5 text-[9px] font-mono uppercase tracking-wider text-muted-foreground group-hover:text-[var(--neon-cyan)] transition-colors">
+                  {t.name}
+                </span>
+              </motion.div>
             ))}
-        </motion.div>
+          </div>
+        </div>
       </section>
 
       {/* INTRO TEASER */}
