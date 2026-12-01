@@ -149,6 +149,11 @@
   to { transform: rotate(360deg); }
 }
 
+@keyframes projectRobotGlow {
+  0%, 100% { transform: scale(0.88); opacity: 0.48; }
+  50% { transform: scale(1.06); opacity: 0.78; }
+}
+
 .planetary-background {
   position: fixed;
   inset: 0;
@@ -223,6 +228,15 @@
 
 .arcane-seal::before { inset: 10%; }
 .arcane-seal::after { inset: 27%; border-style: solid; }
+
+.project-robot-glow {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(0.58 0.22 27 / 0.42), oklch(0.48 0.2 255 / 0.24) 48%, transparent 74%);
+  filter: blur(1rem);
+  animation: projectRobotGlow 3.8s ease-in-out infinite;
+}
 
 .arcane-seal--left {
   --seal-color: oklch(0.56 0.18 72 / 0.9);
@@ -372,6 +386,7 @@
   .planet-orbit { animation: none; }
   .comic-motif { animation: none; }
   .arcane-seal { animation: none; }
+  .project-robot-glow { animation: none; opacity: 0.6; transform: none; }
 }
 
 @layer base {

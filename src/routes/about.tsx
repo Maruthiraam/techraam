@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { PageWrapper } from "@/components/PageWrapper";
 import { RoboticArm } from "@/components/RoboticArm";
 import { GraduationCap, Rocket, Brain, Cpu, Radio, Orbit } from "lucide-react";
+import baymax from "@/assets/baymax.png";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -73,20 +74,32 @@ function About() {
     <PageWrapper variant="slide">
       <section className="mx-auto max-w-7xl px-6 py-12 lg:px-12">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <div className="font-mono text-xs uppercase tracking-widest text-[var(--neon-cyan)]">// who_am_i.exe</div>
-          <h1 className="mt-3 font-display text-4xl font-black sm:text-5xl md:text-7xl">
-            Curious Mind, <span className="text-gradient">Creative Design</span>
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-            Hi, I'm Hare Shri Raam N, a B.Tech Computer Science student with a
-            maker's heart and a builder's drive. I turn sparks of thought into
-            code and shape curious ideas until they come alive.
-          </p>
-          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-            From robots that sense to circuits that shine, I learn, test, and
-            create one design at a time. My goal is to become a robotics
-            engineer, building a future where imagination and invention combine.
-          </p>
+          <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12">
+            <div>
+              <div className="font-mono text-xs uppercase tracking-widest text-[var(--neon-cyan)]">// who_am_i.exe</div>
+              <h1 className="mt-3 font-display text-4xl font-black sm:text-5xl md:text-7xl">
+                Curious Mind, <span className="text-gradient">Creative Design</span>
+              </h1>
+              <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
+                Hi, I'm Hare Shri Raam N, a B.Tech Computer Science student with a
+                maker's heart and a builder's drive. I turn sparks of thought into
+                code and shape curious ideas until they come alive.
+              </p>
+              <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+                From robots that sense to circuits that shine, I learn, test, and
+                create one design at a time. My goal is to become a robotics
+                engineer, building a future where imagination and invention combine.
+              </p>
+            </div>
+            <motion.img
+              src={baymax}
+              alt="Baymax waving"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="mx-auto h-64 w-full max-w-[220px] object-contain drop-shadow-[0_0_24px_var(--neon-cyan)] md:h-80"
+            />
+          </div>
         </motion.div>
 
         {/* INTERESTS */}

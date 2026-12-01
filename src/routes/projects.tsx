@@ -3,6 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 import { ExternalLink, Github, X, FileText, Video, Presentation } from "lucide-react";
 import { PageWrapper } from "@/components/PageWrapper";
+import downloadRobot from "@/assets/download-cutout.png";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -119,15 +120,29 @@ function Projects() {
   return (
     <PageWrapper variant="scale">
       <section className="mx-auto max-w-7xl px-6 py-12 lg:px-12">
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
-          <div className="font-mono text-xs uppercase tracking-widest text-[var(--neon-cyan)]">// portfolio.dir</div>
-          <h1 className="mt-3 font-display text-5xl font-black md:text-7xl">
-            Featured <span className="text-gradient">Projects</span>
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-            Three flagship builds spanning swarm robotics and satellite-class
-            embedded systems — each one engineered to move, sense, and communicate.
-          </p>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_14rem]"
+        >
+          <div>
+            <div className="font-mono text-xs uppercase tracking-widest text-[var(--neon-cyan)]">// portfolio.dir</div>
+            <h1 className="mt-3 font-display text-5xl font-black md:text-7xl">
+              Featured <span className="text-gradient">Projects</span>
+            </h1>
+            <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
+              Three flagship builds spanning swarm robotics and satellite-class
+              embedded systems — each one engineered to move, sense, and communicate.
+            </p>
+          </div>
+          <div className="relative mx-auto h-36 w-36 md:h-56 md:w-56">
+            <div className="project-robot-glow" />
+            <img
+              src={downloadRobot}
+              alt="Red robot illustration"
+              className="relative z-10 h-full w-full object-contain drop-shadow-[0_0_16px_rgba(239,68,68,0.6)] drop-shadow-[0_0_28px_rgba(37,99,235,0.35)]"
+            />
+          </div>
         </motion.div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
