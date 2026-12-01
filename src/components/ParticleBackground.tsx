@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Props {
   variant?: "default" | "dense" | "sparse";
@@ -8,6 +9,7 @@ interface Props {
 
 export function ParticleBackground({ variant = "default" }: Props) {
   const [ready, setReady] = useState(false);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     initParticlesEngine(async (engine) => {
@@ -29,7 +31,7 @@ export function ParticleBackground({ variant = "default" }: Props) {
         fpsLimit: 60,
         interactivity: {
           events: {
-            onHover: { enable: true, mode: "grab" },
+            onHover: { enable: !isMobile, mode: "grab" },
             onClick: { enable: false, mode: "push" },
           },
           modes: {
@@ -41,17 +43,17 @@ export function ParticleBackground({ variant = "default" }: Props) {
           links: {
             color: "#22d3ee",
             distance: 140,
-            enable: true,
-            opacity: 0.18,
+            enable: !isMobile,
+            opacity: isMobile ? 0 : 0.18,
             width: 1,
           },
           move: {
             enable: true,
-            speed: 0.7,
+            speed: isMobile ? 0.35 : 0.7,
             direction: "none",
             outModes: { default: "bounce" },
           },
-          number: { value: counts[variant], density: { enable: true } },
+          number: { value: isMobile ? 16 : counts[variant], density: { enable: true } },
           opacity: { value: 0.5 },
           shape: { type: "circle" },
           size: { value: { min: 1, max: 2.5 } },

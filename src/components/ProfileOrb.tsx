@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import profile from "@/assets/profile-robotic.png";
+import profile from "@/assets/profile-cutout.png";
 
 export function ProfileOrb() {
   return (
@@ -7,13 +7,13 @@ export function ProfileOrb() {
       initial={{ opacity: 0, scale: 0.7 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 1, delay: 0.3 }}
-      className="relative mx-auto h-[320px] w-[320px] md:h-[480px] md:w-[480px]"
+      className="relative mx-auto h-[200px] w-[200px] sm:h-[260px] sm:w-[260px] md:h-[480px] md:w-[480px]"
     >
       {/* Animated rotating gradient bloom */}
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-        className="absolute -inset-12 rounded-full opacity-70 blur-3xl"
+        className="absolute -inset-2 rounded-full opacity-70 blur-3xl sm:-inset-6 md:-inset-12"
         style={{
           background:
             "conic-gradient(from 0deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-blue), var(--neon-cyan))",
@@ -22,7 +22,7 @@ export function ProfileOrb() {
       <motion.div
         animate={{ rotate: -360 }}
         transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
-        className="absolute -inset-8 rounded-full opacity-50 blur-2xl"
+        className="absolute -inset-1 rounded-full opacity-50 blur-2xl sm:-inset-4 md:-inset-8"
         style={{
           background:
             "conic-gradient(from 180deg, var(--neon-green), var(--neon-blue), var(--neon-purple), var(--neon-green))",
@@ -62,7 +62,7 @@ export function ProfileOrb() {
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-        className="absolute -inset-10 rounded-full border border-dashed border-[var(--neon-purple)]/20"
+        className="absolute -inset-2 rounded-full border border-dashed border-[var(--neon-purple)]/20 sm:-inset-6 md:-inset-10"
       >
         <div className="absolute top-1/2 -right-1 h-2 w-2 -translate-y-1/2 rounded-full bg-[var(--neon-pink)] shadow-[0_0_18px_var(--neon-pink)]" />
       </motion.div>
@@ -84,7 +84,7 @@ export function ProfileOrb() {
           }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           src={profile}
-          alt="Hare Shri Raam held by robotic arms"
+          alt="Illustrated portrait of Hare Shri Raam"
           className="relative z-10 h-full w-full object-contain"
         />
       </motion.div>

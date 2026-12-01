@@ -136,6 +136,244 @@
   100% { background-position: 200% 0; }
 }
 
+@keyframes planetaryOrbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes comicDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+  50% { transform: translate3d(0, -9px, 0) rotate(8deg); }
+}
+
+@keyframes arcaneTurn {
+  to { transform: rotate(360deg); }
+}
+
+.planetary-background {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 14% 20%, oklch(0.58 0.22 27 / 0.12), transparent 38%),
+    radial-gradient(ellipse at 86% 76%, oklch(0.48 0.2 255 / 0.13), transparent 38%);
+}
+
+.comic-web {
+  position: absolute;
+  aspect-ratio: 1;
+  background-image:
+    repeating-radial-gradient(circle at var(--web-origin), transparent 0 1.65rem, var(--web-color) 1.69rem 1.74rem),
+    repeating-conic-gradient(from 0deg at var(--web-origin), transparent 0deg 14.5deg, var(--web-color) 14.8deg 15.2deg, transparent 15.5deg 30deg);
+  opacity: 0.38;
+  -webkit-mask-image: radial-gradient(circle at var(--web-origin), #000 0%, transparent 72%);
+  mask-image: radial-gradient(circle at var(--web-origin), #000 0%, transparent 72%);
+}
+
+.comic-web--upper-right {
+  --web-origin: 100% 0%;
+  --web-color: oklch(0.54 0.22 255 / 0.9);
+  top: -2rem;
+  right: -2rem;
+  width: min(78vw, 48rem);
+  opacity: 0.72;
+}
+
+.comic-web--lower-left {
+  --web-origin: 0% 100%;
+  --web-color: oklch(0.56 0.24 28 / 0.9);
+  bottom: -3rem;
+  left: -3rem;
+  width: min(72vw, 42rem);
+  opacity: 0.66;
+}
+
+.dark .comic-web--upper-right {
+  --web-color: oklch(0.7 0.18 255 / 0.74);
+  opacity: 0.62;
+}
+
+.dark .comic-web--lower-left {
+  --web-color: oklch(0.68 0.2 28 / 0.72);
+  opacity: 0.56;
+}
+
+.arcane-seal {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--seal-color);
+  border-radius: 50%;
+  opacity: 0.34;
+  animation: arcaneTurn 52s linear infinite;
+  background:
+    radial-gradient(circle, transparent 53%, var(--seal-color) 53.5% 54%, transparent 54.5%),
+    repeating-conic-gradient(from 0deg, transparent 0deg 27deg, var(--seal-color) 27.3deg 27.8deg, transparent 28.1deg 45deg);
+}
+
+.arcane-seal::before,
+.arcane-seal::after {
+  position: absolute;
+  border: 1px dashed var(--seal-color);
+  border-radius: 50%;
+  content: "";
+}
+
+.arcane-seal::before { inset: 10%; }
+.arcane-seal::after { inset: 27%; border-style: solid; }
+
+.arcane-seal--left {
+  --seal-color: oklch(0.56 0.18 72 / 0.9);
+  top: 28%;
+  left: -6rem;
+  width: clamp(11rem, 24vw, 20rem);
+}
+
+.arcane-seal--right {
+  --seal-color: oklch(0.53 0.18 64 / 0.88);
+  right: -7rem;
+  bottom: 14%;
+  width: clamp(13rem, 28vw, 23rem);
+  animation-direction: reverse;
+}
+
+.dark .arcane-seal--left {
+  --seal-color: oklch(0.72 0.16 62 / 0.62);
+  opacity: 0.32;
+}
+
+.dark .arcane-seal--right {
+  --seal-color: oklch(0.66 0.18 245 / 0.58);
+  opacity: 0.3;
+}
+
+.comic-motif {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  opacity: 0.48;
+  animation: comicDrift 13s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.comic-motif--star {
+  top: 17%;
+  right: 16%;
+  color: oklch(0.62 0.22 27);
+}
+
+.comic-motif--zap {
+  top: 46%;
+  left: 7%;
+  color: oklch(0.56 0.2 255);
+  animation-delay: -4s;
+}
+
+.comic-motif--atom {
+  top: 62%;
+  right: 9%;
+  color: oklch(0.62 0.22 27);
+  animation-delay: -7s;
+}
+
+.comic-motif--sparkles {
+  bottom: 13%;
+  left: 25%;
+  color: oklch(0.56 0.2 255);
+  animation-delay: -10s;
+}
+
+@media (max-width: 640px) {
+  .comic-web--upper-right { opacity: 0.62; }
+  .comic-web--lower-left { opacity: 0.54; }
+  .arcane-seal--left { opacity: 0.27; }
+  .arcane-seal--right { opacity: 0.24; }
+
+  .dark .comic-web--upper-right { opacity: 0.54; }
+  .dark .comic-web--lower-left { opacity: 0.46; }
+  .dark .arcane-seal--left { opacity: 0.26; }
+  .dark .arcane-seal--right { opacity: 0.24; }
+}
+
+.planet-orbit {
+  position: absolute;
+  display: grid;
+  place-items: start center;
+  border: 1px solid oklch(0.8 0.08 210 / 0.13);
+  border-radius: 50%;
+  animation: planetaryOrbit linear infinite;
+}
+
+.planet-orbit--outer {
+  top: -19rem;
+  left: -9rem;
+  width: clamp(28rem, 61vw, 56rem);
+  aspect-ratio: 1;
+  animation-duration: 150s;
+}
+
+.planet-orbit--middle {
+  top: 30%;
+  right: -25rem;
+  width: clamp(30rem, 54vw, 48rem);
+  aspect-ratio: 1;
+  animation-duration: 210s;
+  animation-direction: reverse;
+}
+
+.planet-orbit--inner {
+  bottom: -31rem;
+  left: 18%;
+  width: clamp(27rem, 45vw, 40rem);
+  aspect-ratio: 1;
+  animation-duration: 180s;
+}
+
+.planet {
+  position: relative;
+  display: block;
+  width: clamp(2.5rem, 5vw, 4.5rem);
+  aspect-ratio: 1;
+  margin-top: -1.5rem;
+  border-radius: 50%;
+  box-shadow: inset -0.8rem -0.7rem 1.1rem oklch(0.08 0.03 270 / 0.72), 0 0 2.4rem oklch(0.8 0.1 205 / 0.18);
+}
+
+.planet--ringed {
+  background: radial-gradient(circle at 32% 28%, oklch(0.9 0.1 52), oklch(0.68 0.13 31) 44%, oklch(0.39 0.1 20) 78%);
+}
+
+.planet--ringed::after {
+  position: absolute;
+  inset: 30% -45%;
+  border: 0.45rem double oklch(0.84 0.11 68 / 0.72);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-24deg);
+}
+
+.planet--ocean {
+  width: clamp(1.8rem, 3.4vw, 3rem);
+  margin-top: -1rem;
+  background: radial-gradient(circle at 33% 26%, oklch(0.9 0.1 183), oklch(0.61 0.16 203) 42%, oklch(0.31 0.13 246) 78%);
+  box-shadow: inset -0.55rem -0.5rem 0.9rem oklch(0.08 0.03 270 / 0.7), 0 0 2rem oklch(0.75 0.14 200 / 0.23);
+}
+
+.planet--amber {
+  width: clamp(1.4rem, 2.5vw, 2.2rem);
+  margin-top: -0.7rem;
+  background: radial-gradient(circle at 32% 25%, oklch(0.93 0.1 90), oklch(0.74 0.16 69) 40%, oklch(0.44 0.16 42) 82%);
+  box-shadow: inset -0.45rem -0.4rem 0.7rem oklch(0.08 0.03 270 / 0.7), 0 0 1.4rem oklch(0.82 0.13 70 / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet-orbit { animation: none; }
+  .comic-motif { animation: none; }
+  .arcane-seal { animation: none; }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

@@ -7,8 +7,8 @@ import { GraduationCap, Rocket, Brain, Cpu, Radio, Orbit } from "lucide-react";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Nexus.AI" },
-      { name: "description", content: "Background, education, and obsessions: robotics, AI, embedded systems, ROS, space tech, and swarm robotics." },
+      { title: "About Hare Shri Raam — Curious Mind, Creative Design" },
+      { name: "description", content: "Meet Hare Shri Raam, a Computer Science student and aspiring robotics engineer who loves turning bright ideas into working machines." },
     ],
   }),
   component: About,
@@ -74,19 +74,18 @@ function About() {
       <section className="mx-auto max-w-7xl px-6 py-12 lg:px-12">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <div className="font-mono text-xs uppercase tracking-widest text-[var(--neon-cyan)]">// who_am_i.exe</div>
-          <h1 className="mt-3 font-display text-5xl font-black md:text-7xl">
-            About <span className="text-gradient">the enthusiast</span>
+          <h1 className="mt-3 font-display text-4xl font-black sm:text-5xl md:text-7xl">
+            Curious Mind, <span className="text-gradient">Creative Design</span>
           </h1>
           <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-            Hi, I'm Hare Shri Raam N, a sophomore pursuing B.Tech in Computer
-            Science Engineering. My ambition is to become a Robotics Engineer.
+            Hi, I'm Hare Shri Raam N, a B.Tech Computer Science student with a
+            maker's heart and a builder's drive. I turn sparks of thought into
+            code and shape curious ideas until they come alive.
           </p>
           <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-            I am passionate about coding and building projects in the field of
-            robotics, and I enjoy connecting with like-minded individuals to
-            exchange ideas. I believe such interactions help enhance my
-            creativity, expand my knowledge, and guide me toward continuous
-            self-improvement.
+            From robots that sense to circuits that shine, I learn, test, and
+            create one design at a time. My goal is to become a robotics
+            engineer, building a future where imagination and invention combine.
           </p>
         </motion.div>
 
